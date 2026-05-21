@@ -1,0 +1,459 @@
+/* TOLK - Custom Style Sheet */
+
+:root {
+  --forest-50: #f4f7f5;
+  --forest-100: #e4ebe6;
+  --forest-200: #cbdad0;
+  --forest-300: #a3bfaf;
+  --forest-400: #759b86;
+  --forest-500: #557e68;
+  --forest-600: #416351;
+  --forest-700: #355042;
+  --forest-800: #2b4136;
+  --forest-900: #1a2922;
+  --forest-950: #070b09;
+}
+
+body.theme-light {
+  --forest-50: #070b07;
+  --forest-100: #0d140e;
+  --forest-200: #152016;
+  --forest-300: #2b4136;
+  --forest-400: #416351;
+  --forest-500: #557e68;
+  --forest-600: #759b86;
+  --forest-700: #cbdad0;
+  --forest-800: #e4ebe6;
+  --forest-900: #f0f4f1;
+  --forest-950: #f5f7f5;
+}
+
+/* Base reset & Custom font settings */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ambient glow backgrounds */
+.ambient-glow-green {
+  background: radial-gradient(circle, rgba(117, 155, 134, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+.ambient-glow-gold {
+  background: radial-gradient(circle, rgba(170, 146, 109, 0.05) 0%, rgba(0, 0, 0, 0) 75%);
+}
+
+/* Custom Text styles */
+.text-gradient {
+  background: linear-gradient(135deg, #cbdad0 10%, #759b86 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #e4d7be 15%, #aa926d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Glassmorphism panels */
+.glass-panel {
+  background: rgba(13, 20, 17, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(163, 191, 175, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.glass-panel-heavy {
+  background: rgba(7, 11, 9, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-color: rgba(163, 191, 175, 0.12);
+  box-shadow: 0 4px 30px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Page Section display handling */
+.page-container {
+  display: none;
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page-container.active {
+  display: flex;
+  animation: pageEnter 0.9s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes pageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Nav tabs active transitions */
+.nav-tab {
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-tab.active {
+  background: rgba(35, 50, 42, 0.6);
+  border: 1px solid rgba(163, 191, 175, 0.2);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Glowing effects */
+.glow-bubble {
+  box-shadow: 0 0 15px rgba(163, 191, 175, 0.2), inset 0 0 6px rgba(255, 255, 255, 0.1);
+}
+
+.glow-bubble:hover {
+  box-shadow: 0 0 25px rgba(163, 191, 175, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Tree organic swaying keyframes */
+.animate-sway-slow {
+  animation: sway-slow 12s ease-in-out infinite;
+}
+
+.animate-sway-medium {
+  animation: sway-medium 8s ease-in-out infinite;
+}
+
+@keyframes sway-slow {
+
+  0%,
+  100% {
+    transform: rotate(-1deg);
+  }
+
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+@keyframes sway-medium {
+
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+/* Floating keyframes for bubbles on tree branches */
+@keyframes bubbleFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.02);
+  }
+}
+
+.floating-bubble {
+  animation: bubbleFloat 5s ease-in-out infinite;
+}
+
+/* Hide scrollbar class */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Seed growing micro-animations */
+.seed-limb-1,
+.seed-limb-2,
+.seed-root-1,
+.seed-root-2 {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: drawLine 3s ease-out forwards;
+}
+
+.seed-leaf-1,
+.seed-leaf-2 {
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: 50px 22px;
+  animation: growLeaf 1s ease-out 2.5s forwards;
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes growLeaf {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Keyframes for newly submitted leaf bubbles */
+@keyframes leafFloatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-leaf-enter {
+  animation: leafFloatUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Light theme custom styles */
+body.theme-light {
+  color-scheme: light;
+}
+
+body.theme-light .glass-panel {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(117, 155, 134, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.05);
+}
+
+body.theme-light .glass-panel-heavy {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(117, 155, 134, 0.2);
+  box-shadow: 0 3px 16px 0 rgba(117, 155, 134, 0.04);
+}
+
+body.theme-light .nav-tab.active {
+  background: var(--forest-800);
+  border: 1px solid var(--forest-700);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+body.theme-light .ambient-glow-green {
+  background: radial-gradient(circle, rgba(117, 155, 134, 0.08) 0%, rgba(255, 255, 255, 0) 70%);
+}
+
+body.theme-light .ambient-glow-gold {
+  background: radial-gradient(circle, rgba(170, 146, 109, 0.06) 0%, rgba(255, 255, 255, 0) 75%);
+}
+
+body.theme-light .text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Make tree lines slightly more visible in light mode */
+body.theme-light svg:not(.lucide) path {
+  stroke: #243c30 !important;
+}
+
+body.theme-light .text-gradient {
+  background: linear-gradient(135deg, #1d2f24 10%, #416351 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.theme-light .text-gradient-gold {
+  background: linear-gradient(135deg, #6c5432 15%, #aa926d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Forest Slider Elements - Light Theme Overrides */
+body.theme-light #forest-scene button[onclick="prevTree()"],
+body.theme-light #forest-scene button[onclick="nextTree()"] {
+  background: rgba(7, 11, 9, 0.9) !important;
+  border-color: #1a2922 !important;
+  color: #e4ebe6 !important;
+}
+
+body.theme-light #forest-scene button[onclick="prevTree()"]:hover,
+body.theme-light #forest-scene button[onclick="nextTree()"]:hover {
+  background: rgba(26, 41, 34, 0.95) !important;
+  border-color: #355042 !important;
+  color: #ffffff !important;
+}
+
+body.theme-light #tree-title {
+  color: #ffffff !important;
+}
+
+body.theme-light #forest-scene .absolute.top-4.left-4 {
+  background: rgba(7, 11, 9, 0.9) !important;
+  border-color: #1a2922 !important;
+  color: #cbdad0 !important;
+}
+
+body.theme-light #forest-scene .absolute.bottom-4 {
+  background: rgba(7, 11, 9, 0.9) !important;
+  border-color: #1a2922 !important;
+}
+
+/* Theme compatibility for Form Inputs, Textareas, and Dropdowns */
+input[type="text"],
+textarea,
+select {
+  background-color: var(--forest-950) !important;
+  border-color: var(--forest-900) !important;
+  color: var(--forest-100) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--forest-400) !important;
+  opacity: 0.6;
+}
+
+/* Card and Tag theme styles (fixes Tailwind slash variables rendering bug) */
+.leaf-card-q1 {
+  background-color: rgba(13, 20, 17, 0.45) !important;
+  border: 1px solid var(--forest-800) !important;
+}
+
+.leaf-card-q1:hover {
+  border-color: var(--forest-500) !important;
+}
+
+.leaf-card-q2 {
+  background-color: rgba(20, 30, 24, 0.4) !important;
+  border: 1px solid var(--forest-700) !important;
+}
+
+.leaf-card-q2:hover {
+  border-color: var(--forest-400) !important;
+}
+
+.leaf-tag-q1 {
+  background-color: var(--forest-900) !important;
+  color: var(--forest-300) !important;
+  border: 1px solid var(--forest-800) !important;
+}
+
+.leaf-tag-q2 {
+  background-color: var(--forest-800) !important;
+  color: var(--forest-200) !important;
+  border: 1px solid var(--forest-700) !important;
+}
+
+/* Light theme overrides for cards and tags */
+body.theme-light .leaf-card-q1 {
+  background-color: rgba(255, 255, 255, 0.5) !important;
+  border: 1px solid var(--forest-800) !important;
+}
+
+body.theme-light .leaf-card-q1:hover {
+  border-color: var(--forest-600) !important;
+}
+
+body.theme-light .leaf-card-q2 {
+  background-color: rgba(255, 255, 255, 0.6) !important;
+  border: 1px solid var(--forest-700) !important;
+}
+
+body.theme-light .leaf-card-q2:hover {
+  border-color: var(--forest-500) !important;
+}
+
+/* Tab Switcher Border Overrides (soften borders) */
+.bg-forest-950.rounded-lg.border {
+  border-color: var(--forest-900) !important;
+}
+
+#q-tab-1,
+#q-tab-2 {
+  border-color: transparent !important;
+}
+
+#q-tab-1.bg-forest-800\/40,
+#q-tab-2.bg-forest-800\/40 {
+  border-color: var(--forest-700) !important;
+}
+
+/* Master Border/Opacity Overrides for Tailwind Variable parsing bugs */
+.border-forest-900\/30 {
+  border-color: color-mix(in srgb, var(--forest-900) 30%, transparent) !important;
+}
+
+.border-forest-900\/40 {
+  border-color: color-mix(in srgb, var(--forest-900) 40%, transparent) !important;
+}
+
+.border-forest-900\/50 {
+  border-color: color-mix(in srgb, var(--forest-900) 50%, transparent) !important;
+}
+
+.border-forest-900\/60 {
+  border-color: color-mix(in srgb, var(--forest-900) 60%, transparent) !important;
+}
+
+.border-forest-800\/40 {
+  border-color: color-mix(in srgb, var(--forest-800) 40%, transparent) !important;
+}
+
+.border-forest-700\/20 {
+  border-color: color-mix(in srgb, var(--forest-700) 20%, transparent) !important;
+}
+
+.border-forest-700\/60 {
+  border-color: color-mix(in srgb, var(--forest-700) 60%, transparent) !important;
+}
+
+.border-forest-500\/10 {
+  border-color: color-mix(in srgb, var(--forest-500) 10%, transparent) !important;
+}
+
+.border-forest-500\/20 {
+  border-color: color-mix(in srgb, var(--forest-500) 20%, transparent) !important;
+}
+
+.border-forest-500\/30 {
+  border-color: color-mix(in srgb, var(--forest-500) 30%, transparent) !important;
+}
+
+.border-forest-400\/10 {
+  border-color: color-mix(in srgb, var(--forest-400) 10%, transparent) !important;
+}
+
+.border-forest-400\/20 {
+  border-color: color-mix(in srgb, var(--forest-400) 20%, transparent) !important;
+}
+
+/* Focus states overrides */
+.focus\:border-forest-500\/50:focus {
+  border-color: color-mix(in srgb, var(--forest-500) 50%, transparent) !important;
+}
+
+/* Hover states overrides */
+.hover\:border-forest-500\/30:hover {
+  border-color: color-mix(in srgb, var(--forest-500) 30%, transparent) !important;
+}
